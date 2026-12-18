@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17131f">
+<title>PanelPop — Manga & Manhwa</title>
+<style>
+:root{--bg:#100e16;--panel:#1b1723;--panel2:#241e2d;--text:#f7f2fb;--muted:#b8adbf;--pink:#ff6fae;--purple:#a78bfa;--line:#332a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.top{position:sticky;top:0;z-index:5;background:#100e16ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:16px}.logo{font-weight:900;font-size:23px;letter-spacing:-1px;color:white;white-space:nowrap}.logo span{color:var(--pink)}.navlinks{display:flex;gap:16px;margin-left:12px}.navlinks button,.linkbtn{background:none;color:var(--muted);font-weight:650}.navlinks button:hover,.linkbtn:hover{color:white}.search{margin-left:auto;width:min(310px,42vw);background:var(--panel);border:1px solid var(--line);color:white;border-radius:999px;padding:10px 15px;outline:none}.search:focus{border-color:var(--pink)}
+main{max-width:1100px;margin:auto;padding:22px 18px 70px}.hero{background:linear-gradient(115deg,#382344,#6b315b 55%,#352b63);border-radius:22px;padding:30px;display:flex;align-items:center;min-height:205px;overflow:hidden;position:relative}.hero:after{content:"漫";position:absolute;right:7%;font-size:170px;font-weight:900;color:#ffffff12;transform:rotate(-12deg)}.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{color:#ffd3e7;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.06;margin:10px 0}.hero p{color:#f2ddeb;max-width:470px;margin:0 0 18px}.primary{background:var(--pink);color:#24101c;border-radius:999px;padding:11px 18px;font-weight:850}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.sectionhead h2{font-size:21px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13px}.chip.active{background:#57314d;border-color:#a94e7d;color:white}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{min-width:0;cursor:pointer}.cover{aspect-ratio:3/4;border-radius:13px;display:flex;align-items:end;padding:13px;position:relative;overflow:hidden;box-shadow:0 7px 20px #0005;background:linear-gradient(145deg,var(--c1),var(--c2))}.cover:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff55;border-radius:50%;top:-35px;right:-55px}.cover:after{content:attr(data-mark);position:absolute;top:14px;right:15px;font-size:58px;font-weight:900;color:#ffffff35}.cover strong{position:relative;z-index:1;font-size:20px;line-height:1.05;text-shadow:0 2px 8px #0009}.tag{position:absolute;top:10px;left:10px;background:#100e16b8;color:white;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800}.meta{padding:9px 2px}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.meta small{color:var(--muted)}.empty{color:var(--muted);padding:30px;text-align:center;background:var(--panel);border-radius:14px}
+.view{display:none}.view.active{display:block}.back{background:none;color:var(--muted);padding:8px 0;margin-bottom:12px}.detail{display:grid;grid-template-columns:190px 1fr;gap:24px;background:var(--panel);padding:20px;border-radius:18px}.detail .cover{width:100%}.detail h1{margin:4px 0 8px}.desc{color:var(--muted);line-height:1.6}.chapter-list{margin-top:22px;background:var(--panel);border-radius:16px;padding:16px}.chapter{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;background:var(--panel2);color:white;padding:14px;border-radius:10px;margin-top:8px}.chapter small{color:var(--muted)}
+.reader{max-width:760px;margin:auto}.readerbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.readerbar button{background:var(--panel2);color:white;border-radius:9px;padding:10px 13px}.reader h2{font-size:18px}.page{width:100%;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;margin:0 auto 5px;background:linear-gradient(145deg,#352b45,#17131f);color:#f8eaf4;font-size:clamp(24px,5vw,42px);font-weight:900;line-height:1.15}.page small{display:block;font-size:13px;color:#d5c5d8;font-weight:500;margin-top:15px}.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}.footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.navlinks{gap:8px;margin:0}.nav{gap:9px}.detail{grid-template-columns:125px 1fr;padding:14px}.hero{padding:23px}.cover strong{font-size:17px}}
+@media(max-width:480px){.nav{flex-wrap:wrap}.logo{font-size:21px}.navlinks{order:3;width:100%;justify-content:center}.search{width:auto;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:220px}.detail{grid-template-columns:105px 1fr;gap:13px}.detail h1{font-size:21px}.page{min-height:330px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+  <div class="logo">Panel<span>Pop</span> ✦</div>
+  <div class="navlinks"><button onclick="showHome()">Discover</button><button onclick="filterType('Manhwa')">Manhwa</button><button onclick="filterType('Manga')">Manga</button></div>
+  <input class="search" id="search" placeholder="Search titles..." oninput="renderLibrary()" aria-label="Search titles">
+</nav></header>
+<main>
+<section id="homeView" class="view active">
+  <div class="hero"><div class="hero-copy"><div class="eyebrow">Your next obsession starts here</div><h1>Stories worth<br>scrolling for.</h1><p>Discover manga and manhwa, explore new worlds, and enjoy every panel at your own pace.</p><button class="primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Explore library ↘</button></div></div>
+  <div class="sectionhead"><h2>Explore library</h2><div class="filters"><button class="chip active" onclick="setFilter('All',this)">All</button><button class="chip" onclick="setFilter('Manhwa',this)">Manhwa</button><button class="chip" onclick="setFilter('Manga',this)">Manga</button></div></div>
+  <div id="library" class="grid"></div>
+  <p class="notice">Demo library only. Replace the sample entries with titles and reading material you have permission to publish.</p>
+</section>
+<section id="detailView" class="view">
+  <button class="back" onclick="showHome()">← Back to library</button><div id="detailContent"></div>
+</section>
+<section id="readerView" class="view">
+  <div class="reader"><div class="readerbar"><button onclick="showDetail()">← Chapters</button><h2 id="readerTitle">Reading</h2><span></span></div><div id="readerPages"></div><div class="readerbar"><button onclick="changeChapter(-1)">← Previous</button><button onclick="changeChapter(1)">Next →</button></div><p class="notice">Demo reader. Add your own licensed chapter images in the code to display actual pages.</p></div>
+</section>
+</main>
+<footer class="footer">PanelPop • A personal manga & manhwa discovery demo</footer>
+<script>
+// EDIT THIS LIST to add your own titles. Add only covers/chapters you own or are licensed to publish.
+const titles = [
+ {id:1,title:"Moonlit Promise",type:"Manhwa",genre:"Romance · Fantasy",status:"Ongoing",mark:"☾",colors:["#55365f","#b75b83"],description:"A palace romance full of secrets, moonlit nights, and unexpected alliances.",chapters:["Chapter 03 — The Invitation","Chapter 02 — A Strange Promise","Chapter 01 — Under the Moon"]},
+ {id:2,title:"The Last Spell",type:"Manga",genre:"Adventure · Fantasy",status:"Ongoing",mark:"✧",colors:["#1e5264","#4d8e91"],description:"A young traveler discovers a forgotten kind of magic and a map that should not exist.",chapters:["Chapter 02 — The Old Map","Chapter 01 — First Light"]},
+ {id:3,title:"Cherry Season",type:"Manhwa",genre:"Romance · Slice of Life",status:"Completed",mark:"❀",colors:["#8e4568","#e99a9c"],description:"Two classmates make a pact to enjoy one last spring together.",chapters:["Chapter 03 — April","Chapter 02 — March","Chapter 01 — February"]},
+ {id:4,title:"Crimson Orbit",type:"Manga",genre:"Sci-Fi · Action",status:"Ongoing",mark:"✦",colors:["#3a315f","#a64b54"],description:"On the edge of a distant galaxy, one pilot holds the key to a lost civilization.",chapters:["Chapter 02 — Red Signal","Chapter 01 — Zero Gravity"]},
+ {id:5,title:"A Little Witch",type:"Manhwa",genre:"Fantasy · Comedy",status:"Ongoing",mark:"♧",colors:["#355b49","#8b9b63"],description:"A beginner witch, a stubborn cat, and a spellbook with a mind of its own.",chapters:["Chapter 02 — Cat Trouble","Chapter 01 — The First Potion"]},
+ {id:6,title:"Paper Hearts",type:"Manga",genre:"Drama · Romance",status:"Completed",mark:"♡",colors:["#80506b","#c58d9d"],description:"Anonymous letters begin appearing in a quiet neighborhood bookstore.",chapters:["Chapter 02 — The Reply","Chapter 01 — Dear Stranger"]}
+];
+let current=null,currentChapter=0,activeFilter="All";
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function showHome(){showView('homeView');renderLibrary()}
+function filterType(type){activeFilter=type;showHome();document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.textContent===type))}
+function setFilter(type,btn){activeFilter=type;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');renderLibrary()}
+function renderLibrary(){const q=document.getElementById('search').value.toLowerCase();const list=titles.filter(t=>(activeFilter==='All'||t.type===activeFilter)&&(t.title+' '+t.genre+' '+t.type).toLowerCase().includes(q));const root=document.getElementById('library');root.innerHTML=list.length?'':'<div class="empty" style="grid-column:1/-1">No titles found. Try another search.</div>';list.forEach(t=>{const card=document.createElement('article');card.className='card';card.onclick=()=>openDetail(t.id);card.innerHTML=`<div class="cover" data-mark="${t.mark}" style="--c1:${t.colors[0]};--c2:${t.colors[1]}"><span class="tag">${t.type}</span><strong>${t.title}</strong></div><div class="meta"><b>${t.title}</b><small>${t.genre}</small></div>`;root.appendChild(card)})}
+function openDetail(id){current=titles.find(t=>t.id===id);const root=document.getElementById('detailContent');root.innerHTML=`<div class="detail"><div class="cover" data-mark="${current.mark}" style="--c1:${current.colors[0]};--c2:${current.colors[1]}"><span class="tag">${current.type}</span><strong>${current.title}</strong></div><div><div class="eyebrow">${current.type} · ${current.status}</div><h1>${current.title}</h1><div style="color:var(--muted);font-size:13px">${current.genre}</div><p class="desc">${current.description}</p><button class="primary" onclick="readChapter(0)">Start reading</button></div></div><div class="chapter-list"><h2 style="margin:0">Chapters</h2><div id="chapters"></div></div>`;const ch=document.getElementById('chapters');current.chapters.forEach((name,i)=>{const b=document.createElement('button');b.className='chapter';b.innerHTML=`<span>${name}</span><small>Read →</small>`;b.onclick=()=>readChapter(i);ch.appendChild(b)});showView('detailView')}
+function showDetail(){if(current)openDetail(current.id);else showHome()}
+function readChapter(i){currentChapter=Math.max(0,Math.min(i,current.chapters.length-1));document.getElementById('readerTitle').textContent=current.title+' · '+current.chapters[currentChapter];const pages=document.getElementById('readerPages');pages.innerHTML='';// Replace these demo panels with licensed chapter image URLs if you have them.
+['Your story begins here.','A new page, a new possibility.','Add your chapter artwork to bring this scene to life.'].forEach((line,n)=>{const p=document.createElement('div');p.className='page';p.innerHTML=`<div>${n+1}<small>${line}</small></div>`;pages.appendChild(p)});showView('readerView')}
+function changeChapter(step){const next=currentChapter+step;if(next>=0&&next<current.chapters.length)readChapter(next);else if(next>=current.chapters.length)showDetail()}
+renderLibrary();
+</script>
+</body>
+</html>
